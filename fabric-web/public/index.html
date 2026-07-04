@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hyperledger Fabric Asset Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Energy Management Dashboard</h1>
+
+        <button id="refreshBtn">Refresh Assets</button>
+
+        <br><br>
+
+        <table id="assetTable">
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Owner</th>
+                    <th>Value</th>
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            </tbody>
+
+        </table>
+
+        <hr>
+
+<h2>Create Asset</h2>
+
+<form id="createForm">
+
+    <input
+        type="text"
+        id="id"
+        placeholder="Asset ID"
+        required>
+
+    <input
+        type="text"
+        id="owner"
+        placeholder="Owner"
+        required>
+
+    <input
+        type="number"
+        id="value"
+        placeholder="Price"
+        required>
+
+    <button type="submit">
+        Create Asset
+    </button>
+
+</form>
+
+<hr>
+
+<h2>Asset History</h2>
+
+<form id="historyForm">
+
+    <input
+        type="text"
+        id="historyID"
+        placeholder="Asset ID"
+        required>
+
+    <button type="submit">
+        Show History
+    </button>
+
+</form>
+
+<br>
+
+<table id="historyTable">
+
+    <thead>
+
+        <tr>
+            <th>Transaction ID</th>
+            <th>Owner</th>
+            <th>Price</th>
+            <th>Deleted</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+    </tbody>
+
+</table>
+
+<hr>
+
+        <h2>Transfer Asset</h2>
+
+        <form id="transferForm">
+
+            <input
+                type="text"
+                id="transferID"
+                placeholder="Asset ID"
+                required>
+
+            <input
+                type="text"
+                id="newOwner"
+                placeholder="New Owner"
+                required>
+
+            <button type="submit">
+
+                Transfer Asset
+
+            </button>
+
+        </form>
+
+        <div id="message"></div>
+
+    </div>
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>

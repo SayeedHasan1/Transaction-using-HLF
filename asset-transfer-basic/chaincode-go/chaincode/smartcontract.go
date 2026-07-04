@@ -183,3 +183,47 @@ func (s *SmartContract) GetAllAssets(ctx contractapi.TransactionContextInterface
 
 	return assets, nil
 }
+
+
+func (s *SmartContract) GetAssetHistory(ctx contractapi.TransactionContextInterface, id string) ([]map[string]interface{}, error) {
+
+	resultsIterator, err := ctx.GetStub().GetHistoryForKey(id)
+	if err != nil {
+		return nil, err
+	}
+	defer resultsIterator.Close()
+
+	var records []map[string]interface{}
+
+	for resultsIterator.HasNext() {
+
+		response, err := resultsIterator.Next()
+		if err != nil {
+			return nil, err
+		}
+
+		record := make(map[string]interface{})
+
+		record["TxId"] = response.TxId
+		record["Timestamp"] = response.Timestamp.Seconds
+		record["IsDelete"] = response.IsDelete
+
+		if response.IsDelete {
+			record["Value"] = nil
+		} else {
+
+			var asset Asset
+
+			err = json.Unmarshal(response.Value, &asset)
+			if err != nil {
+				return nil, err
+			}
+
+			record["Value"] = asset
+		}
+
+		records = append(records, record)
+	}
+
+	return records, nil
+}
